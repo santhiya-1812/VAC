@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbit — Study Quest Planner</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#0b1020;--panel:#131b31;--panel2:#18233d;--text:#eef3ff;--muted:#91a0bf;--line:#283653;--lime:#c6f36b;--cyan:#68e1fd;--pink:#ff83b8;--orange:#ffbd69}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 8%,#1b2b4c 0,transparent 30%),radial-gradient(circle at 90% 30%,#242047 0,transparent 28%),var(--bg);color:var(--text);font-family:'Space Grotesk',Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1180px;margin:auto;padding:34px 24px 60px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:34px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--lime),var(--cyan));display:grid;place-items:center;color:#10182a;font-size:23px;font-weight:700;box-shadow:0 0 28px #9de8a544}
+.brand h1{font-size:22px;letter-spacing:1.5px;margin:0}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:2px}
+.date-pill{border:1px solid var(--line);background:#111a2d;padding:10px 15px;border-radius:30px;color:var(--muted);font:12px 'DM Mono',monospace}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:18px;margin-bottom:22px}
+.welcome,.streak{border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#182642,#121a30);padding:25px;position:relative;overflow:hidden}
+.welcome:after{content:"✦";position:absolute;font-size:150px;color:#c6f36b0d;right:28px;top:-35px}
+.eyebrow{color:var(--lime);font:11px 'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase}
+.welcome h2{font-size:clamp(25px,4vw,38px);line-height:1.12;margin:12px 0 8px;max-width:560px}
+.welcome p{margin:0;color:var(--muted);font-size:14px}
+.streak{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(145deg,#252144,#171c36)}
+.streak .number{font-size:44px;font-weight:700;color:var(--orange);line-height:1;margin:10px 0 5px}
+.streak p{margin:0;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.stat{background:#121b30;border:1px solid var(--line);border-radius:17px;padding:17px 19px}
+.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:27px;margin-top:5px}.stat:nth-child(1) strong{color:var(--cyan)}.stat:nth-child(2) strong{color:var(--lime)}.stat:nth-child(3) strong{color:var(--pink)}
+.layout{display:grid;grid-template-columns:350px 1fr;gap:18px;align-items:start}
+.panel{background:rgba(19,27,49,.94);border:1px solid var(--line);border-radius:21px;padding:21px}
+.panel h3{margin:0 0 17px;font-size:17px}
+label{display:block;color:var(--muted);font-size:12px;margin:13px 0 7px}
+input,select{width:100%;background:#0d1528;border:1px solid #2a3a5b;color:var(--text);padding:12px 13px;border-radius:11px;outline:none}
+input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #68e1fd18}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.primary{width:100%;border:0;border-radius:11px;padding:13px;margin-top:17px;background:linear-gradient(100deg,var(--lime),#9fe8a0);color:#142033;font-weight:700;transition:.2s}
+.primary:hover{transform:translateY(-2px);box-shadow:0 8px 22px #b7ed6b30}
+.hint{color:#7787a8;font-size:11px;line-height:1.5;margin:13px 0 0}
+.list-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.list-head h3{margin:0}
+.search{max-width:245px}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.filter{border:1px solid var(--line);background:#10192c;color:var(--muted);border-radius:30px;padding:7px 13px;font-size:11px}
+.filter.active{background:#c6f36b18;border-color:#c6f36b77;color:var(--lime)}
+.task-list{display:grid;gap:10px}
+.task{display:grid;grid-template-columns:25px 1fr auto;gap:12px;align-items:center;background:#10192c;border:1px solid #253451;border-radius:15px;padding:14px;transition:.18s}
+.task:hover{border-color:#50658d;transform:translateY(-1px)}
+.check{width:20px;height:20px;border:1.5px solid #637594;border-radius:7px;background:transparent;color:#10192c;font-weight:700;padding:0}
+.task.done .check{background:var(--lime);border-color:var(--lime)}
+.task.done .task-title{text-decoration:line-through;color:#7c8aa5}
+.task-title{font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;color:var(--muted);font-size:11px}
+.tag{padding:3px 8px;border-radius:20px;background:#24324d;color:#b9c8e5}
+.priority{font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.5px}
+.priority.High{color:var(--pink)}.priority.Medium{color:var(--orange)}.priority.Low{color:var(--lime)}
+.actions{display:flex;gap:6px}
+.icon-btn{border:1px solid var(--line);background:#17233b;color:#b9c8e5;border-radius:8px;padding:7px 9px;font-size:11px}
+.icon-btn:hover{color:white;border-color:#7186ad}
+.empty{text-align:center;border:1px dashed #344563;border-radius:15px;padding:38px 15px;color:var(--muted);font-size:13px}
+.empty b{display:block;color:var(--text);font-size:15px;margin-bottom:6px}
+.footer{text-align:center;color:#637391;font:10px 'DM Mono',monospace;margin-top:25px;letter-spacing:1px}
+.toast{position:fixed;right:22px;bottom:22px;background:var(--lime);color:#142033;padding:12px 17px;border-radius:12px;font-weight:700;font-size:13px;box-shadow:0 10px 35px #0008;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.streak{min-height:130px}}
+@media(max-width:560px){.app{padding:22px 14px 40px}.topbar{align-items:flex-start;flex-direction:column}.date-pill{align-self:flex-start}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:22px}.panel{padding:16px}.list-head{align-items:flex-start;flex-direction:column}.search{max-width:none}.task{grid-template-columns:23px 1fr}.actions{grid-column:2}.row{gap:7px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="logo">✦</div><div><h1>ORBIT</h1><small>YOUR STUDY UNIVERSE</small></div></div>
+    <div class="date-pill" id="todayLabel">LOADING DATE...</div>
+  </header>
+
+  <section class="hero">
+    <div class="welcome"><div class="eyebrow">MISSION CONTROL / 01</div><h2>Make today<br>count. <span style="color:var(--lime)">One quest at a time.</span></h2><p>Plan your study missions, track your progress, and keep your momentum in orbit.</p></div>
+    <div class="streak"><div class="eyebrow">YOUR PROGRESS</div><div class="number" id="progressPercent">0%</div><p id="progressText">Your next win is one task away.</p></div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><span>ALL MISSIONS</span><strong id="totalCount">0</strong></div>
+    <div class="stat"><span>COMPLETED</span><strong id="doneCount">0</strong></div>
+    <div class="stat"><span>LEFT TO DO</span><strong id="leftCount">0</strong></div>
+  </section>
+
+  <main class="layout">
+    <section class="panel">
+      <h3 id="formHeading">＋ Create a mission</h3>
+      <form id="taskForm">
+        <label for="taskName">MISSION NAME</label>
+        <input id="taskName" maxlength="70" placeholder="e.g. Revise Java constructors" required>
+        <div class="row">
+          <div><label for="category">SUBJECT</label><select id="category"><option>General</option><option>Computer Science</option><option>Mathematics</option><option>Science</option><option>Languages</option><option>Project</option></select></div>
+          <div><label for="priority">PRIORITY</label><select id="priority"><option>Medium</option><option>High</option><option>Low</option></select></div>
+        </div>
+        <label for="dueDate">TARGET DATE</label>
+        <input id="dueDate" type="date">
+        <button class="primary" id="submitBtn" type="submit">Add to my orbit ↗</button>
+        <p class="hint">Your missions are saved in this browser automatically using Local Storage.</p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="list-head"><h3>◎ Mission board</h3><input class="search" id="searchInput" placeholder="⌕  Search missions..."></div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="All">All missions</button>
+        <button class="filter" data-filter="Active">In progress</button>
+        <button class="filter" data-filter="Completed">Completed</button>
+      </div>
+      <div class="task-list" id="taskList"></div>
+    </section>
+  </main>
+  <div class="footer">ORBIT STUDY PLANNER · BUILT WITH HTML / CSS / ES6+ JAVASCRIPT</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const STORAGE_KEY = "orbitStudyMissions";
+const taskForm = document.getElementById("taskForm");
+const taskList = document.getElementById("taskList");
+const searchInput = document.getElementById("searchInput");
+const toast = document.getElementById("toast");
+let missions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+let currentFilter = "All";
+let editingId = null;
+
+const today = new Date();
+document.getElementById("todayLabel").textContent = today.toLocaleDateString("en-IN", {
+  weekday: "short", day: "2-digit", month: "short", year: "numeric"
+}).toUpperCase();
+
+function saveMissions() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(missions));
+}
+function notify(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+  window.clearTimeout(notify.timer);
+  notify.timer = window.setTimeout(() => toast.classList.remove("show"), 2200);
+}
+function updateStats() {
+  const total = missions.length;
+  const completed = missions.filter(mission => mission.completed).length;
+  const percent = total ? Math.round(completed / total * 100) : 0;
+  document.getElementById("totalCount").textContent = total;
+  document.getElementById("doneCount").textContent = completed;
+  document.getElementById("leftCount").textContent = total - completed;
+  document.getElementById("progressPercent").textContent = percent + "%";
+  document.getElementById("progressText").textContent =
+    total ? `${completed} of ${total} missions completed. Keep going!` : "Your next win is one task away.";
+}
+function renderMissions() {
+  const query = searchInput.value.trim().toLowerCase();
+  const visible = missions.filter(mission => {
+    const matchesQuery = `${mission.name} ${mission.category} ${mission.priority}`.toLowerCase().includes(query);
+    const matchesFilter = currentFilter === "All" ||
+      (currentFilter === "Active" && !mission.completed) ||
+      (currentFilter === "Completed" && mission.completed);
+    return matchesQuery && matchesFilter;
+  });
+  taskList.innerHTML = "";
+  if (!visible.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    const title = document.createElement("b");
+    title.textContent = missions.length ? "No matching missions" : "Your orbit is quiet";
+    const detail = document.createElement("span");
+    detail.textContent = missions.length ? "Try another search or filter." : "Create your first mission using the form.";
+    empty.append(title, detail);
+    taskList.appendChild(empty);
+  }
+  visible.forEach(mission => {
+    const card = document.createElement("article");
+    card.className = `task${mission.completed ? " done" : ""}`;
+    const check = document.createElement("button");
+    check.className = "check";
+    check.type = "button";
+    check.textContent = mission.completed ? "✓" : "";
+    check.setAttribute("aria-label", mission.completed ? "Mark as active" : "Mark as completed");
+    check.addEventListener("click", () => toggleMission(mission.id));
+
+    const content = document.createElement("div");
+    const title = document.createElement("div");
+    title.className = "task-title";
+    title.textContent = mission.name;
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    const category = document.createElement("span");
+    category.className = "tag";
+    category.textContent = mission.category;
+    const priority = document.createElement("span");
+    priority.className = `priority ${mission.priority}`;
+    priority.textContent = `● ${mission.priority}`;
+    meta.append(category, priority);
+    if (mission.dueDate) {
+      const date = document.createElement("span");
+      date.textContent = `◷ ${new Date(mission.dueDate + "T00:00:00").toLocaleDateString("en-IN", {day:"numeric", month:"short"})}`;
+      meta.appendChild(date);
+    }
+    content.append(title, meta);
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+    const edit = document.createElement("button");
+    edit.className = "icon-btn";
+    edit.type = "button";
+    edit.textContent = "Edit";
+    edit.addEventListener("click", () => startEdit(mission.id));
+    const remove = document.createElement("button");
+    remove.className = "icon-btn";
+    remove.type = "button";
+    remove.textContent = "Delete";
+    remove.addEventListener("click", () => deleteMission(mission.id));
+    actions.append(edit, remove);
+    card.append(check, content, actions);
+    taskList.appendChild(card);
+  });
+  updateStats();
+}
+function resetForm() {
+  taskForm.reset();
+  editingId = null;
+  document.getElementById("formHeading").textContent = "＋ Create a mission";
+  document.getElementById("submitBtn").textContent = "Add to my orbit ↗";
+}
+taskForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const missionData = {
+    name: document.getElementById("taskName").value.trim(),
+    category: document.getElementById("category").value,
+    priority: document.getElementById("priority").value,
+    dueDate: document.getElementById("dueDate").value
+  };
+  if (!missionData.name) return;
+  if (editingId !== null) {
+    missions = missions.map(mission => mission.id === editingId ? {...mission, ...missionData} : mission);
+    notify("Mission updated successfully!");
+  } else {
+    missions.unshift({id: Date.now(), ...missionData, completed: false});
+    notify("New mission added to your orbit!");
+  }
+  saveMissions();
+  resetForm();
+  renderMissions();
+});
+function startEdit(id) {
+  const mission = missions.find(item => item.id === id);
+  if (!mission) return;
+  editingId = id;
+  document.getElementById("taskName").value = mission.name;
+  document.getElementById("category").value = mission.category;
+  document.getElementById("priority").value = mission.priority;
+  document.getElementById("dueDate").value = mission.dueDate || "";
+  document.getElementById("formHeading").textContent = "✎ Edit mission";
+  document.getElementById("submitBtn").textContent = "Save changes ↗";
+  document.getElementById("taskName").focus();
+}
+function toggleMission(id) {
+  missions = missions.map(mission => mission.id === id ? {...mission, completed: !mission.completed} : mission);
+  saveMissions();
+  renderMissions();
+}
+function deleteMission(id) {
+  missions = missions.filter(mission => mission.id !== id);
+  if (editingId === id) resetForm();
+  saveMissions();
+  renderMissions();
+  notify("Mission removed.");
+}
+searchInput.addEventListener("input", renderMissions);
+document.getElementById("filters").addEventListener("click", event => {
+  const button = event.target.closest("button[data-filter]");
+  if (!button) return;
+  currentFilter = button.dataset.filter;
+  document.querySelectorAll(".filter").forEach(item => item.classList.toggle("active", item === button));
+  renderMissions();
+});
+renderMissions();
+</script>
+</body>
+</html>

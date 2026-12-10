@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Tags Demonstration</title>
+</head>
+<body>
+    <header>
+        <h1>HTML Tags Demonstration Website</h1>
+        <p>A beginner-friendly showcase of common HTML tags and what they do.</p>
+        <hr>
+        <nav>
+            <a href="#text">Text</a> |
+            <a href="#lists">Lists</a> |
+            <a href="#links-images">Links &amp; Images</a> |
+            <a href="#table">Table</a> |
+            <a href="#forms">Forms</a> |
+            <a href="#media">Media</a> |
+            <a href="#semantic">Semantic HTML</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="text">
+            <h2>1. Headings and Text Formatting</h2>
+            <h1>Heading 1</h1>
+            <h2>Heading 2</h2>
+            <h3>Heading 3</h3>
+            <h4>Heading 4</h4>
+            <h5>Heading 5</h5>
+            <h6>Heading 6</h6>
+            <p>This is a paragraph created with the <code>&lt;p&gt;</code> tag.</p>
+            <p><b>Bold text</b> using b, <strong>important text</strong> using strong, <i>italic text</i> using i, and <em>emphasized text</em> using em.</p>
+            <p><u>Underlined text</u>, <mark>highlighted text</mark>, <small>small text</small>, <del>deleted text</del>, and <ins>inserted text</ins>.</p>
+            <p>Water formula: H<sub>2</sub>O. Mathematical example: x<sup>2</sup>.</p>
+            <p>Line one.<br>Line two appears after a line break.</p>
+            <hr>
+            <p><abbr title="HyperText Markup Language">HTML</abbr> is used to structure web pages. Hover over the abbreviation to see its full form.</p>
+            <blockquote cite="https://www.w3.org/">
+                This is a blockquote. It is used for a longer quotation from another source.
+            </blockquote>
+            <p>Inline quote: <q>Learning HTML is a great first step.</q></p>
+            <p><code>console.log("Hello, world!");</code> is an example of inline code.</p>
+            <pre>
+This is preformatted text.
+Spaces and line breaks are preserved.
+            </pre>
+            <address>
+                Example contact:<br>
+                HTML Learning Centre<br>
+                Chennai, India
+            </address>
+        </section>
+
+        <section id="lists">
+            <h2>2. Lists</h2>
+            <h3>Unordered list</h3>
+            <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+            </ul>
+            <h3>Ordered list</h3>
+            <ol>
+                <li>Open a text editor</li>
+                <li>Write HTML</li>
+                <li>Save the file with .html</li>
+            </ol>
+            <h3>Description list</h3>
+            <dl>
+                <dt>HTML</dt>
+                <dd>Structures the content of a web page.</dd>
+                <dt>CSS</dt>
+                <dd>Controls the presentation and layout of a web page.</dd>
+            </dl>
+        </section>
+
+        <section id="links-images">
+            <h2>3. Links and Images</h2>
+            <p><a href="https://www.w3schools.com/html/" target="_blank" rel="noopener">Visit the W3Schools HTML Tutorial</a> (opens in a new tab).</p>
+            <p>The image below uses the <code>&lt;img&gt;</code> tag. The alt text is shown if the image cannot load.</p>
+            <img src="https://www.w3schools.com/html/img_girl.jpg" alt="Example portrait used in the W3Schools HTML tutorial" width="200">
+            <p><a href="mailto:hello@example.com">Send an email</a> using a mailto link.</p>
+            <p><a href="tel:+910000000000">Telephone link example</a> (demo number).</p>
+        </section>
+
+        <section id="table">
+            <h2>4. HTML Table</h2>
+            <table border="1">
+                <caption>Sample Student Marks</caption>
+                <thead>
+                    <tr><th scope="col">Name</th><th scope="col">Subject</th><th scope="col">Marks</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Anu</td><td>HTML</td><td>90</td></tr>
+                    <tr><td>Ravi</td><td>Java</td><td>85</td></tr>
+                    <tr><td>Maya</td><td>Python</td><td>88</td></tr>
+                </tbody>
+                <tfoot>
+                    <tr><td colspan="2">Class average (sample)</td><td>87.7</td></tr>
+                </tfoot>
+            </table>
+        </section>
+
+        <section id="forms">
+            <h2>5. HTML Forms and Input Types</h2>
+            <p>Try entering details and selecting options. The form below is a front-end demonstration and does not send data to a server.</p>
+            <form action="#" method="get" onsubmit="alert('Demo form submitted!'); return false;">
+                <fieldset>
+                    <legend>Student Details</legend>
+                    <label for="fullname">Full name:</label>
+                    <input type="text" id="fullname" name="fullname" placeholder="Enter your name"><br><br>
+
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" placeholder="name@example.com"><br><br>
+
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password"><br><br>
+
+                    <label for="age">Age:</label>
+                    <input type="number" id="age" name="age" min="1" max="100"><br><br>
+
+                    <label for="birthday">Date of birth:</label>
+                    <input type="date" id="birthday" name="birthday"><br><br>
+
+                    <span>Choose a learning mode:</span><br>
+                    <input type="radio" id="online" name="mode" value="online">
+                    <label for="online">Online</label>
+                    <input type="radio" id="classroom" name="mode" value="classroom">
+                    <label for="classroom">Classroom</label><br><br>
+
+                    <span>Choose topics:</span><br>
+                    <input type="checkbox" id="html" name="topic" value="html">
+                    <label for="html">HTML</label>
+                    <input type="checkbox" id="css" name="topic" value="css">
+                    <label for="css">CSS</label>
+                    <input type="checkbox" id="js" name="topic" value="javascript">
+                    <label for="js">JavaScript</label><br><br>
+
+                    <label for="course">Select a course:</label>
+                    <select id="course" name="course">
+                        <option value="">-- Choose one --</option>
+                        <option value="html">HTML</option>
+                        <option value="web">Web Development</option>
+                        <option value="python">Python</option>
+                    </select><br><br>
+
+                    <label for="message">Your message:</label><br>
+                    <textarea id="message" name="message" rows="4" cols="40" placeholder="Write something..."></textarea><br><br>
+
+                    <label for="file">Upload a file:</label>
+                    <input type="file" id="file" name="file"><br><br>
+
+                    <label for="progress">Course progress example:</label>
+                    <progress id="progress" value="60" max="100">60%</progress><br><br>
+
+                    <label for="volume">Range input example:</label>
+                    <input type="range" id="volume" name="volume" min="0" max="100" value="50"><br><br>
+
+                    <button type="submit">Submit Demo Form</button>
+                    <button type="reset">Reset Form</button>
+                </fieldset>
+            </form>
+        </section>
+
+        <section id="media">
+            <h2>6. Audio and Video</h2>
+            <p>These controls demonstrate the audio and video elements. A media file must be available for playback.</p>
+            <h3>Audio</h3>
+            <audio controls>
+                <source src="sample-audio.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+            <p><small>To test audio, place a file named sample-audio.mp3 beside this HTML file.</small></p>
+            <h3>Video</h3>
+            <video width="320" height="180" controls>
+                <source src="sample-video.mp4" type="video/mp4">
+                Your browser does not support the video element.
+            </video>
+            <p><small>To test video, place a file named sample-video.mp4 beside this HTML file.</small></p>
+            <h3>Embedded website</h3>
+            <iframe title="W3Schools website preview" src="https://www.w3schools.com" width="320" height="180"></iframe>
+        </section>
+
+        <section id="semantic">
+            <h2>7. Semantic HTML Elements</h2>
+            <article>
+                <h3>What is semantic HTML?</h3>
+                <p>Semantic elements describe the meaning of their content. Examples include header, nav, main, section, article, aside, and footer.</p>
+            </article>
+            <aside>
+                <h3>Did you know?</h3>
+                <p>The <code>&lt;aside&gt;</code> tag is useful for related or supporting content.</p>
+            </aside>
+            <details>
+                <summary>Click to reveal more information</summary>
+                <p>The details and summary tags create a built-in expandable section without JavaScript.</p>
+            </details>
+            <p>Task progress: <meter min="0" max="10" value="7">7 out of 10</meter></p>
+            <p>Abbreviation example: <bdi>مرحبا</bdi> can be isolated from surrounding text using the bdi tag.</p>
+            <p><time datetime="2026-12-10">10 December 2026</time> is an example of the time tag.</p>
+        </section>
+
+        <section>
+            <h2>8. Interactive HTML Button</h2>
+            <p id="demo-text">Click the button to change this text. This small action uses JavaScript with HTML.</p>
+            <button type="button" onclick="document.getElementById('demo-text').textContent = 'The button was clicked!';">Click Me</button>
+        </section>
+    </main>
+
+    <footer>
+        <hr>
+        <p>&copy; 2026 HTML Tags Demonstration. Created for learning purposes.</p>
+        <p><a href="#top">Back to top</a></p>
+    </footer>
+</body>
+</html>

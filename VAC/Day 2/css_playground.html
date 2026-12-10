@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Playground — Properties, Layouts & Motion</title>
+  <style>
+    /* =========================================================
+       CSS PLAYGROUND
+       A single-file showcase: HTML + CSS only, no JavaScript.
+       ========================================================= */
+
+    /* 1. CSS RESET + GLOBAL PROPERTIES */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #e9eefb;
+      background: #0b1020;
+      line-height: 1.6;
+    }
+    :root {
+      --page: #0b1020;
+      --panel: #121a2e;
+      --panel-2: #18233b;
+      --text: #e9eefb;
+      --muted: #a9b5ce;
+      --accent: #8b7cff;
+      --accent-2: #42d6c5;
+      --border: #2a3857;
+      --radius: 18px;
+      --shadow: 0 18px 45px rgb(0 0 0 / 25%);
+      --space: clamp(1rem, 3vw, 2rem);
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent-2); }
+    code {
+      color: #a9f4e9;
+      background: #0a1224;
+      padding: .12rem .38rem;
+      border-radius: 6px;
+      font-size: .9em;
+    }
+    .container { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+    .section { padding: 4.5rem 0; scroll-margin-top: 5rem; }
+    .section-heading { margin-bottom: 1.7rem; }
+    .eyebrow {
+      color: var(--accent-2); text-transform: uppercase;
+      letter-spacing: .16em; font-size: .75rem; font-weight: 800;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: clamp(2.5rem, 7vw, 5.2rem); line-height: 1.02; letter-spacing: -.055em; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.1; letter-spacing: -.035em; }
+    h3 { margin-bottom: .5rem; }
+    .muted { color: var(--muted); }
+    .tag {
+      display: inline-block; border: 1px solid var(--border);
+      color: var(--muted); border-radius: 999px; padding: .25rem .65rem;
+      font-size: .78rem;
+    }
+    .card {
+      background: linear-gradient(145deg, var(--panel), #10182a);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.25rem; box-shadow: var(--shadow);
+    }
+    .demo-label { color: var(--muted); font-size: .82rem; margin-bottom: .8rem; }
+    .demo-box {
+      min-height: 74px; display: grid; place-items: center;
+      border: 1px dashed #53658a; border-radius: 12px;
+      background: #0d1629; color: #dce5ff; padding: .8rem;
+    }
+
+    /* 2. HEADER + NAVIGATION */
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgb(11 16 32 / 88%); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgb(80 100 140 / 25%);
+    }
+    .nav {
+      min-height: 68px; display: flex; align-items: center;
+      justify-content: space-between; gap: 1rem;
+    }
+    .logo { font-weight: 900; letter-spacing: -.04em; font-size: 1.1rem; }
+    .logo span { color: var(--accent-2); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 1rem; color: var(--muted); font-size: .9rem; }
+    .nav-links a { transition: color .2s ease, transform .2s ease; }
+    .nav-links a:hover { color: white; transform: translateY(-2px); }
+
+    /* 3. HERO: gradients, sizing, flexbox, transitions */
+    .hero {
+      position: relative; overflow: hidden; padding: 6rem 0 5rem;
+      background:
+        radial-gradient(circle at 85% 15%, rgb(139 124 255 / 25%), transparent 28rem),
+        radial-gradient(circle at 10% 85%, rgb(66 214 197 / 13%), transparent 25rem);
+    }
+    .hero-layout { display: flex; align-items: center; justify-content: space-between; gap: 3rem; }
+    .hero-copy { flex: 1 1 560px; }
+    .hero-copy p { max-width: 650px; color: var(--muted); font-size: 1.12rem; }
+    .hero-art {
+      flex: 0 1 340px; min-height: 260px; display: grid; place-items: center;
+      border: 1px solid #3d4d75; border-radius: 32px;
+      background: linear-gradient(135deg, #202b4c, #111a30);
+      transform: rotate(3deg); transition: transform .4s ease, box-shadow .4s ease;
+      box-shadow: 0 25px 70px rgb(0 0 0 / 35%);
+    }
+    .hero-art:hover { transform: rotate(0) scale(1.04); box-shadow: 0 30px 80px rgb(66 214 197 / 12%); }
+    .hero-art strong { font-size: clamp(3rem, 7vw, 5rem); letter-spacing: -.08em; }
+    .hero-art strong span { color: var(--accent-2); }
+    .button {
+      display: inline-block; padding: .8rem 1.1rem; border-radius: 999px;
+      background: var(--accent); color: white; font-weight: 750;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+      box-shadow: 0 8px 25px rgb(139 124 255 / 25%);
+    }
+    .button:hover { color: white; background: #7565f0; transform: translateY(-3px); box-shadow: 0 12px 30px rgb(139 124 255 / 35%); }
+
+    /* 4. FLEXBOX */
+    .flex-demo { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; }
+    .flex-item {
+      flex: 1 1 110px; min-height: 70px; display: grid; place-items: center;
+      border-radius: 10px; background: linear-gradient(135deg, #6357cf, #318f9a);
+      font-weight: 800;
+    }
+    .flex-item:nth-child(2) { flex-grow: 2; }
+    .flex-item:nth-child(3) { align-self: stretch; }
+
+    /* 5. CSS GRID */
+    .grid-demo {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(2, 85px); gap: .75rem;
+    }
+    .grid-item {
+      display: grid; place-items: center; border-radius: 10px;
+      background: linear-gradient(135deg, #286f82, #5146a9); font-weight: 800;
+    }
+    .grid-item:first-child { grid-column: span 2; }
+    .grid-item:last-child { grid-column: span 2; }
+
+    /* 6. POSITIONING */
+    .position-stage {
+      position: relative; height: 190px; border-radius: 12px;
+      background: repeating-linear-gradient(45deg, #111b30, #111b30 12px, #16223b 12px, #16223b 24px);
+      border: 1px solid var(--border);
+    }
+    .position-static, .position-absolute {
+      padding: .65rem .9rem; border-radius: 9px; font-weight: 750;
+    }
+    .position-static { display: inline-block; background: #286f82; margin: 1rem; }
+    .position-absolute { position: absolute; right: 1rem; bottom: 1rem; background: #6658d2; }
+
+    /* 7. TYPOGRAPHY + BOX MODEL */
+    .type-sample { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 900; letter-spacing: -.04em; line-height: 1.15; }
+    .box-model {
+      width: min(100%, 330px); margin: 1rem auto; padding: 1.2rem;
+      border: 8px solid #8b7cff; outline: 3px dashed var(--accent-2);
+      outline-offset: 5px; background: #253454; border-radius: 12px;
+      text-align: center;
+    }
+
+    /* 8. BACKGROUNDS, BORDERS, SHADOWS */
+    .background-demo {
+      min-height: 150px; border-radius: 12px; display: grid; place-items: center;
+      text-align: center; font-weight: 800; padding: 1rem;
+      background: linear-gradient(120deg, rgb(139 124 255 / 85%), rgb(66 214 197 / 75%)),
+                  repeating-linear-gradient(45deg, transparent 0 10px, rgb(255 255 255 / 15%) 10px 12px);
+      border: 2px solid rgb(255 255 255 / 25%);
+      box-shadow: inset 0 0 25px rgb(0 0 0 / 18%), 0 12px 25px rgb(0 0 0 / 20%);
+    }
+
+    /* 9. TRANSITIONS + TRANSFORMS */
+    .transition-demo {
+      display: grid; place-items: center; min-height: 120px; border-radius: 12px;
+      background: #202d4b; border: 1px solid #405477; cursor: default;
+      transition: background .35s ease, transform .35s ease, border-radius .35s ease;
+    }
+    .transition-demo:hover { background: #5146a9; transform: translateY(-8px) scale(1.03); border-radius: 28px; }
+
+    /* 10. KEYFRAME ANIMATIONS */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-16px); }
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgb(66 214 197 / 35%); }
+      50% { box-shadow: 0 0 0 15px rgb(66 214 197 / 0%); }
+    }
+    @keyframes slide-in {
+      from { opacity: 0; transform: translateX(-25px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .animation-row { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-around; align-items: center; min-height: 140px; }
+    .float-shape {
+      width: 70px; height: 70px; border-radius: 22px; display: grid; place-items: center;
+      background: linear-gradient(135deg, #8b7cff, #42d6c5); color: #091322; font-weight: 900;
+      animation: float 2.5s ease-in-out infinite;
+    }
+    .pulse-dot { width: 25px; height: 25px; border-radius: 50%; background: var(--accent-2); animation: pulse 1.6s ease-out infinite; }
+    .slide-text { color: #c9c2ff; font-weight: 800; animation: slide-in 1s ease both; }
+
+    /* 11. FORMS + PSEUDO CLASSES */
+    .sample-form { display: grid; gap: .8rem; max-width: 520px; }
+    .sample-form label { color: var(--muted); font-size: .9rem; }
+    .sample-form input, .sample-form textarea, .sample-form select {
+      width: 100%; padding: .8rem 1rem; border-radius: 10px;
+      border: 1px solid #405477; background: #0c1528; color: var(--text);
+      font: inherit; outline: none; transition: border-color .2s, box-shadow .2s;
+    }
+    .sample-form input:focus, .sample-form textarea:focus, .sample-form select:focus {
+      border-color: var(--accent-2); box-shadow: 0 0 0 3px rgb(66 214 197 / 15%);
+    }
+    .sample-form textarea { resize: vertical; min-height: 90px; }
+    .sample-form button {
+      border: 0; padding: .8rem 1rem; border-radius: 10px;
+      background: var(--accent); color: white; font: inherit; font-weight: 800;
+    }
+
+    /* 12. TABLES, LISTS, OVERFLOW */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 460px; }
+    th, td { text-align: left; padding: .8rem 1rem; border-bottom: 1px solid var(--border); }
+    th { background: #202b47; color: #c9c2ff; }
+    tr:last-child td { border-bottom: 0; }
+    .overflow-demo { height: 100px; overflow: auto; padding: .8rem; background: #0c1528; border: 1px solid var(--border); border-radius: 10px; color: var(--muted); }
+
+    /* 13. RESPONSIVE DESIGN */
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    @media (max-width: 760px) {
+      .hero-layout { flex-direction: column; align-items: stretch; }
+      .hero-art { flex-basis: auto; min-height: 180px; }
+      .two-col, .three-col { grid-template-columns: 1fr; }
+      .nav { align-items: flex-start; flex-direction: column; padding-block: .8rem; }
+      .nav-links { gap: .7rem; }
+      .section { padding: 3.2rem 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+    footer { border-top: 1px solid var(--border); padding: 2rem 0; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="logo" href="#top">CSS<span>PLAY</span></a>
+      <div class="nav-links">
+        <a href="#flexbox">Flexbox</a><a href="#grid">Grid</a><a href="#properties">Properties</a>
+        <a href="#motion">Motion</a><a href="#forms">Forms</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="eyebrow">A hands-on CSS showcase</div>
+          <h1>Explore what <span style="color:var(--accent-2)">CSS</span> can do.</h1>
+          <p>Learn layout, spacing, typography, colors, borders, responsive design, transitions and animations through small visual examples. Hover over the demos to see some effects.</p>
+          <a class="button" href="#flexbox">Explore the examples ↓</a>
+        </div>
+        <div class="hero-art" aria-label="CSS code illustration">
+          <strong>{<span>CSS</span>}</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="flexbox">
+      <div class="section-heading">
+        <div class="eyebrow">01 / Layout</div><h2>Flexbox</h2>
+        <p class="muted">Flexbox arranges items in one direction — a row or a column. Try resizing the page to see wrapping.</p>
+      </div>
+      <div class="card">
+        <p class="demo-label">Properties: <code>display:flex</code> <code>flex-wrap</code> <code>gap</code> <code>justify-content</code> <code>align-items</code> <code>flex-grow</code> <code>align-self</code></p>
+        <div class="flex-demo">
+          <div class="flex-item">Item 1</div><div class="flex-item">Item 2 · grows</div><div class="flex-item">Item 3</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="grid">
+      <div class="section-heading">
+        <div class="eyebrow">02 / Layout</div><h2>CSS Grid</h2>
+        <p class="muted">Grid is useful for two-dimensional layouts with rows and columns.</p>
+      </div>
+      <div class="card">
+        <p class="demo-label">Properties: <code>display:grid</code> <code>grid-template-columns</code> <code>grid-template-rows</code> <code>gap</code> <code>grid-column</code></p>
+        <div class="grid-demo">
+          <div class="grid-item">Header area</div><div class="grid-item">Side</div>
+          <div class="grid-item">Content</div><div class="grid-item">Footer area</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="properties">
+      <div class="section-heading">
+        <div class="eyebrow">03 / Core CSS</div><h2>Everyday properties</h2>
+        <p class="muted">A selection of commonly used CSS properties and what they change.</p>
+      </div>
+      <div class="two-col">
+        <article class="card">
+          <h3>Positioning</h3><p class="demo-label"><code>position</code> · <code>top</code> · <code>right</code> · <code>bottom</code> · <code>left</code> · <code>z-index</code></p>
+          <div class="position-stage"><span class="position-static">Normal flow</span><span class="position-absolute">Absolute</span></div>
+        </article>
+        <article class="card">
+          <h3>Typography</h3><p class="demo-label"><code>font-family</code> · <code>font-size</code> · <code>font-weight</code> · <code>line-height</code> · <code>letter-spacing</code></p>
+          <div class="demo-box"><div><div class="type-sample">Make text stand out.</div><span class="muted">Readable type creates hierarchy.</span></div></div>
+        </article>
+        <article class="card">
+          <h3>Box model</h3><p class="demo-label"><code>width</code> · <code>margin</code> · <code>padding</code> · <code>border</code> · <code>outline</code></p>
+          <div class="demo-box"><div class="box-model">Content + padding + border</div></div>
+        </article>
+        <article class="card">
+          <h3>Backgrounds & shadows</h3><p class="demo-label"><code>background</code> · <code>linear-gradient()</code> · <code>border-radius</code> · <code>box-shadow</code></p>
+          <div class="background-demo">Gradient backgrounds<br>and layered shadows</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="motion">
+      <div class="section-heading">
+        <div class="eyebrow">04 / Motion</div><h2>Transitions & animations</h2>
+        <p class="muted">Hover over the first card. The other examples animate automatically using CSS keyframes.</p>
+      </div>
+      <div class="two-col">
+        <article class="card">
+          <h3>Transition + transform</h3>
+          <p class="demo-label"><code>transition</code> · <code>transform</code> · <code>:hover</code></p>
+          <div class="transition-demo">Hover over me</div>
+        </article>
+        <article class="card">
+          <h3>Keyframe animations</h3>
+          <p class="demo-label"><code>@keyframes</code> · <code>animation</code> · <code>infinite</code></p>
+          <div class="animation-row">
+            <div class="float-shape">Float</div><div class="pulse-dot" title="Pulsing dot"></div><div class="slide-text">Slide in →</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="forms">
+      <div class="section-heading">
+        <div class="eyebrow">05 / Elements</div><h2>Forms & pseudo-classes</h2>
+        <p class="muted">This is a visual-only form. Focus an input to see <code>:focus</code> styling. It does not submit data.</p>
+      </div>
+      <div class="card">
+        <form class="sample-form" action="#" method="get">
+          <div><label for="name">Name</label><input id="name" type="text" placeholder="Enter your name"></div>
+          <div><label for="topic">Choose a topic</label><select id="topic"><option>Flexbox</option><option>Grid</option><option>Animations</option></select></div>
+          <div><label for="message">Message</label><textarea id="message" placeholder="Write something..."></textarea></div>
+          <button type="button">Sample button (no action)</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-heading">
+        <div class="eyebrow">06 / More CSS</div><h2>Tables, lists & overflow</h2>
+      </div>
+      <div class="two-col">
+        <article class="card">
+          <h3>Table styling</h3><p class="demo-label"><code>border-collapse</code> · <code>padding</code> · <code>:last-child</code></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Property</th><th>Purpose</th></tr></thead>
+              <tbody>
+                <tr><td>color</td><td>Text color</td></tr>
+                <tr><td>padding</td><td>Inner spacing</td></tr>
+                <tr><td>margin</td><td>Outer spacing</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Overflow</h3><p class="demo-label"><code>overflow:auto</code> · <code>height</code></p>
+          <div class="overflow-demo">
+            This box has a fixed height and scrolls when its content is too large. CSS overflow controls what happens when content does not fit inside an element. You can use visible, hidden, clip, scroll or auto depending on the design.
+            <br><br>Keep scrolling — this is extra content to demonstrate the scroll area.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-heading">
+        <div class="eyebrow">07 / Quick reference</div><h2>More properties to explore</h2>
+        <p class="muted">CSS has hundreds of properties. This list covers useful groups, not every property in the language.</p>
+      </div>
+      <div class="three-col">
+        <article class="card"><h3>Size & spacing</h3><p class="muted">width, height, min-width, max-width, min-height, max-height, margin, padding, gap, box-sizing</p></article>
+        <article class="card"><h3>Display & layout</h3><p class="muted">display, flex, flex-direction, flex-wrap, justify-content, align-items, grid, place-items, order</p></article>
+        <article class="card"><h3>Color & decoration</h3><p class="muted">color, background-color, background-image, opacity, border, border-radius, box-shadow, text-shadow</p></article>
+        <article class="card"><h3>Text</h3><p class="muted">font, font-size, font-style, font-weight, line-height, text-align, text-decoration, text-transform</p></article>
+        <article class="card"><h3>Effects & motion</h3><p class="muted">transform, transition, animation, filter, backdrop-filter, object-fit, cursor</p></article>
+        <article class="card"><h3>Advanced</h3><p class="muted">position, z-index, overflow, visibility, clip-path, aspect-ratio, scroll-behavior, CSS variables</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">Built with HTML + CSS only · No JavaScript used</div></footer>
+</body>
+</html>
